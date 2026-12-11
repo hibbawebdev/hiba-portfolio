@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <defs>
+    <linearGradient id="atelierBg" x1="0" y1="0" x2="800" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6E6E9"/>
+      <stop offset="55%" stop-color="#FAF5F0"/>
+      <stop offset="100%" stop-color="#EAD6C7"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="520" fill="url(#atelierBg)"/>
+  <circle cx="150" cy="120" r="130" fill="#E8C9D0" fill-opacity="0.45"/>
+
+  <!-- Desktop Editorial Layout Frame -->
+  <rect x="70" y="55" width="540" height="390" rx="16" fill="#FAF5F0" stroke="#641B32" stroke-width="1.5"/>
+  <!-- Split Hero Inside Frame -->
+  <rect x="70" y="55" width="265" height="390" rx="16" fill="#641B32"/>
+  <rect x="315" y="55" width="20" height="390" fill="#641B32"/>
+  <!-- Arch Botanical Artwork -->
+  <path d="M128 380 V215 C128 160 164 125 202 125 C240 125 276 160 276 215 V380 Z" fill="#3B1425" stroke="#C5A16A" stroke-width="1.5"/>
+  <!-- Drawn Perfume / Botanical Vessel -->
+  <rect x="172" y="232" width="60" height="86" rx="10" fill="#FAF5F0" fill-opacity="0.14" stroke="#E8C9D0" stroke-width="1.5"/>
+  <rect x="190" y="205" width="24" height="27" rx="4" fill="#C5A16A"/>
+  <path d="M180 285 C195 255, 210 255, 224 285" stroke="#C5A16A" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Right Cream Typography Side -->
+  <text x="368" y="128" fill="#812C49" font-family="sans-serif" font-size="10" letter-spacing="3">MAISON ROSERAIE</text>
+  <text x="368" y="176" fill="#3B1425" font-family="Georgia, serif" font-size="34" font-style="italic">Velvet</text>
+  <text x="368" y="212" fill="#641B32" font-family="Georgia, serif" font-size="34">Botanicals</text>
+  <line x1="368" y1="232" x2="545" y2="232" stroke="#C5A16A" stroke-width="1.5"/>
+  <rect x="368" y="252" width="192" height="8" rx="4" fill="#3B1425" opacity="0.22"/>
+  <rect x="368" y="268" width="165" height="8" rx="4" fill="#3B1425" opacity="0.18"/>
+  <rect x="368" y="284" width="180" height="8" rx="4" fill="#3B1425" opacity="0.14"/>
+  <rect x="368" y="318" width="124" height="32" rx="16" fill="#641B32"/>
+  <text x="394" y="338" fill="#FAF5F0" font-family="sans-serif" font-size="10" letter-spacing="1.4">EXPLORE</text>
+
+  <!-- Overlapping Responsive Mobile Screen -->
+  <g transform="translate(555, 130)">
+    <rect x="0" y="0" width="176" height="334" rx="26" fill="#2A0C18" stroke="#C5A16A" stroke-width="2"/>
+    <rect x="12" y="16" width="152" height="302" rx="18" fill="#FAF5F0"/>
+    <rect x="64" y="24" width="48" height="6" rx="3" fill="#3B1425" opacity="0.3"/>
+    <rect x="24" y="46" width="128" height="122" rx="12" fill="#641B32"/>
+    <circle cx="88" cy="107" r="32" fill="#E8C9D0" fill-opacity="0.25" stroke="#C5A16A" stroke-width="1.4"/>
+    <rect x="26" y="186" width="110" height="11" rx="5.5" fill="#3B1425"/>
+    <rect x="26" y="206" width="124" height="7" rx="3.5" fill="#812C49" opacity="0.35"/>
+    <rect x="26" y="220" width="96" height="7" rx="3.5" fill="#812C49" opacity="0.25"/>
+    <rect x="26" y="246" width="124" height="30" rx="15" fill="#C5A16A"/>
+  </g>
+</svg>

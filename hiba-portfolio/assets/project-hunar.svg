@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <defs>
+    <linearGradient id="hunarBg" x1="0" y1="0" x2="800" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFE4DA"/>
+      <stop offset="100%" stop-color="#E5D1D6"/>
+    </linearGradient>
+    <linearGradient id="hunarBanner" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3B1425"/>
+      <stop offset="55%" stop-color="#641B32"/>
+      <stop offset="100%" stop-color="#812C49"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="520" fill="url(#hunarBg)"/>
+  <!-- Subtle Geometric Studio Backdrop -->
+  <circle cx="670" cy="110" r="145" fill="#C5A16A" fill-opacity="0.16"/>
+  <circle cx="120" cy="430" r="120" fill="#641B32" fill-opacity="0.08"/>
+
+  <!-- Browser Window Mockup -->
+  <rect x="75" y="48" width="650" height="424" rx="18" fill="#FAF5F0" stroke="#3B1425" stroke-width="1.6"/>
+  <!-- Top Bar -->
+  <rect x="75" y="48" width="650" height="44" rx="18" fill="#3B1425"/>
+  <rect x="75" y="74" width="650" height="18" fill="#3B1425"/>
+  <circle cx="105" cy="70" r="5" fill="#E8C9D0"/>
+  <circle cx="123" cy="70" r="5" fill="#C5A16A"/>
+  <circle cx="141" cy="70" r="5" fill="#812C49"/>
+  <rect x="255" y="61" width="290" height="18" rx="9" fill="#641B32"/>
+  <text x="342" y="74" fill="#FAF5F0" font-family="sans-serif" font-size="10" letter-spacing="1.5">HUNAR EVENTS HUB</text>
+
+  <!-- Dashboard Hero Banner -->
+  <rect x="103" y="112" width="594" height="108" rx="14" fill="url(#hunarBanner)"/>
+  <rect x="128" y="132" width="110" height="18" rx="9" fill="#C5A16A" fill-opacity="0.28"/>
+  <text x="142" y="145" fill="#FAF5F0" font-family="sans-serif" font-size="9.5" font-weight="bold">CAMPUS PORTAL</text>
+  <rect x="128" y="160" width="245" height="14" rx="7" fill="#FAF5F0"/>
+  <rect x="128" y="182" width="185" height="9" rx="4.5" fill="#E8C9D0" opacity="0.78"/>
+  <!-- QR Pass Card Inside Banner -->
+  <rect x="548" y="126" width="126" height="80" rx="10" fill="#FAF5F0"/>
+  <rect x="562" y="140" width="38" height="38" rx="4" fill="#3B1425"/>
+  <rect x="568" y="146" width="10" height="10" fill="#FAF5F0"/>
+  <rect x="584" y="146" width="10" height="10" fill="#FAF5F0"/>
+  <rect x="568" y="162" width="10" height="10" fill="#C5A16A"/>
+  <rect x="610" y="144" width="50" height="8" rx="4" fill="#641B32"/>
+  <rect x="610" y="159" width="38" height="6" rx="3" fill="#812C49" opacity="0.5"/>
+  <rect x="610" y="172" width="46" height="14" rx="7" fill="#C5A16A"/>
+
+  <!-- 3 Event Cards Row -->
+  <g transform="translate(103, 240)">
+    <rect x="0" y="0" width="186" height="206" rx="12" fill="#FFFFFF" stroke="#E8C9D0" stroke-width="1.3"/>
+    <rect x="12" y="12" width="162" height="84" rx="8" fill="#641B32"/>
+    <circle cx="93" cy="54" r="22" fill="#C5A16A" fill-opacity="0.3" stroke="#FAF5F0" stroke-width="1.4"/>
+    <rect x="14" y="112" width="128" height="11" rx="5.5" fill="#3B1425"/>
+    <rect x="14" y="132" width="154" height="7" rx="3.5" fill="#812C49" opacity="0.4"/>
+    <rect x="14" y="146" width="118" height="7" rx="3.5" fill="#812C49" opacity="0.3"/>
+    <rect x="14" y="168" width="84" height="24" rx="12" fill="#641B32"/>
+  </g>
+
+  <g transform="translate(307, 240)">
+    <rect x="0" y="0" width="186" height="206" rx="12" fill="#FFFFFF" stroke="#E8C9D0" stroke-width="1.3"/>
+    <rect x="12" y="12" width="162" height="84" rx="8" fill="#812C49"/>
+    <path d="M58 68 L82 40 L102 60 L118 46 L134 68" stroke="#FAF5F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="14" y="112" width="140" height="11" rx="5.5" fill="#3B1425"/>
+    <rect x="14" y="132" width="154" height="7" rx="3.5" fill="#812C49" opacity="0.4"/>
+    <rect x="14" y="146" width="108" height="7" rx="3.5" fill="#812C49" opacity="0.3"/>
+    <rect x="14" y="168" width="84" height="24" rx="12" fill="#C5A16A"/>
+  </g>
+
+  <g transform="translate(511, 240)">
+    <rect x="0" y="0" width="186" height="206" rx="12" fill="#FFFFFF" stroke="#E8C9D0" stroke-width="1.3"/>
+    <rect x="12" y="12" width="162" height="84" rx="8" fill="#3B1425"/>
+    <rect x="44" y="34" width="98" height="42" rx="6" stroke="#C5A16A" stroke-width="1.5"/>
+    <circle cx="93" cy="55" r="10" fill="#E8C9D0"/>
+    <rect x="14" y="112" width="120" height="11" rx="5.5" fill="#3B1425"/>
+    <rect x="14" y="132" width="154" height="7" rx="3.5" fill="#812C49" opacity="0.4"/>
+    <rect x="14" y="146" width="126" height="7" rx="3.5" fill="#812C49" opacity="0.3"/>
+    <rect x="14" y="168" width="84" height="24" rx="12" fill="#641B32"/>
+  </g>
+</svg>

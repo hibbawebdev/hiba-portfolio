@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="600" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B1425"/>
+      <stop offset="55%" stop-color="#641B32"/>
+      <stop offset="100%" stop-color="#290C19"/>
+    </linearGradient>
+    <radialGradient id="warmGlow" cx="52%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#C5A16A" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#E8C9D0" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#3B1425" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="creamPaper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF5F0"/>
+      <stop offset="100%" stop-color="#EFE4DA"/>
+    </linearGradient>
+    <linearGradient id="goldLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E7C996"/>
+      <stop offset="50%" stop-color="#C5A16A"/>
+      <stop offset="100%" stop-color="#9A7846"/>
+    </linearGradient>
+    <pattern id="draftGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#E8C9D0" stroke-width="0.45" opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <!-- Base Dark Wine Studio Canvas -->
+  <rect width="600" height="720" fill="url(#bgGrad)"/>
+  <rect width="600" height="720" fill="url(#draftGrid)"/>
+  <rect width="600" height="720" fill="url(#warmGlow)"/>
+
+  <!-- Editorial Arch Frame -->
+  <path d="M70 670 V260 C70 135 170 50 300 50 C430 50 530 135 530 260 V670 Z" fill="#2B0E1B" stroke="#C5A16A" stroke-width="1.3" stroke-opacity="0.55"/>
+  <path d="M88 655 V266 C88 152 182 72 300 72 C418 72 512 152 512 266 V655" fill="none" stroke="#E8C9D0" stroke-width="0.9" stroke-dasharray="5 5" stroke-opacity="0.38"/>
+
+  <!-- Botanical & Celestial Sketch Accents in Background -->
+  <path d="M120 185 C150 130 215 110 265 130" stroke="#C5A16A" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+  <circle cx="120" cy="185" r="3" fill="#C5A16A" opacity="0.7"/>
+  <path d="M460 175 C462 188 472 198 485 200 C472 202 462 212 460 225 C458 212 448 202 435 200 C448 198 458 188 460 175 Z" stroke="#C5A16A" stroke-width="1.3" fill="#C5A16A" fill-opacity="0.15"/>
+  <circle cx="430" cy="145" r="2.5" fill="#E8C9D0" opacity="0.7"/>
+  <circle cx="155" cy="130" r="2" fill="#E8C9D0" opacity="0.6"/>
+
+  <!-- Tilted Cream Sketchbook Sheet Behind Code Window -->
+  <g transform="rotate(-7 265 360)">
+    <rect x="115" y="180" width="290" height="350" rx="14" fill="url(#creamPaper)" stroke="#C5A16A" stroke-width="1.4"/>
+    <!-- Sketchbook Spiral / Margin Line -->
+    <line x1="152" y1="180" x2="152" y2="530" stroke="#E8C9D0" stroke-width="1.4"/>
+    <!-- Wireframe Sketch Inside Paper -->
+    <rect x="172" y="212" width="206" height="24" rx="4" fill="none" stroke="#641B32" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <circle cx="188" cy="224" r="5" fill="#812C49"/>
+    <rect x="172" y="252" width="120" height="84" rx="8" fill="#E8C9D0" fill-opacity="0.4" stroke="#641B32" stroke-width="1.2"/>
+    <path d="M184 316 L210 288 L234 306 L256 274 L280 316" stroke="#641B32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="306" y1="260" x2="372" y2="260" stroke="#3B1425" stroke-width="2" stroke-linecap="round"/>
+    <line x1="306" y1="276" x2="360" y2="276" stroke="#812C49" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+    <line x1="306" y1="292" x2="368" y2="292" stroke="#812C49" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+    <!-- Flowing Sketch Curve & Nodes -->
+    <path d="M174 395 C220 345, 290 445, 368 370" stroke="#641B32" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="174" cy="395" r="4" fill="#C5A16A" stroke="#3B1425" stroke-width="1.3"/>
+    <circle cx="270" cy="392" r="4" fill="#C5A16A" stroke="#3B1425" stroke-width="1.3"/>
+    <circle cx="368" cy="370" r="4" fill="#C5A16A" stroke="#3B1425" stroke-width="1.3"/>
+    <!-- Tiny Pencil Notes -->
+    <line x1="174" y1="450" x2="295" y2="450" stroke="#812C49" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.6"/>
+    <line x1="174" y1="472" x2="255" y2="472" stroke="#812C49" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.45"/>
+  </g>
+
+  <!-- Sleek Dark Glass Code & Design Window -->
+  <g transform="translate(175, 245)">
+    <rect x="0" y="0" width="320" height="270" rx="16" fill="#210914" fill-opacity="0.94" stroke="#C5A16A" stroke-width="1.4"/>
+    <!-- Window Header -->
+    <line x1="0" y1="36" x2="320" y2="36" stroke="#C5A16A" stroke-width="0.9" stroke-opacity="0.35"/>
+    <circle cx="22" cy="18" r="4.5" fill="#E8C9D0"/>
+    <circle cx="38" cy="18" r="4.5" fill="#C5A16A"/>
+    <circle cx="54" cy="18" r="4.5" fill="#812C49"/>
+    <rect x="108" y="13" width="110" height="10" rx="5" fill="#3B1425" stroke="#C5A16A" stroke-width="0.7" stroke-opacity="0.4"/>
+
+    <!-- Stylized Code Lines -->
+    <rect x="24" y="58" width="54" height="7" rx="3.5" fill="#C5A16A"/>
+    <rect x="86" y="58" width="98" height="7" rx="3.5" fill="#E8C9D0" opacity="0.85"/>
+
+    <rect x="42" y="80" width="84" height="6.5" rx="3.2" fill="#812C49"/>
+    <rect x="134" y="80" width="110" height="6.5" rx="3.2" fill="#FAF5F0" opacity="0.75"/>
+
+    <rect x="42" y="100" width="62" height="6.5" rx="3.2" fill="#E8C9D0" opacity="0.7"/>
+    <rect x="112" y="100" width="136" height="6.5" rx="3.2" fill="#C5A16A" opacity="0.8"/>
+
+    <rect x="42" y="120" width="142" height="6.5" rx="3.2" fill="#FAF5F0" opacity="0.5"/>
+    <rect x="24" y="140" width="44" height="6.5" rx="3.2" fill="#C5A16A"/>
+
+    <!-- Mini UI Preview Inset Inside Window -->
+    <rect x="24" y="164" width="272" height="84" rx="10" fill="#3B1425" stroke="#E8C9D0" stroke-width="0.8" stroke-opacity="0.35"/>
+    <circle cx="62" cy="206" r="22" fill="#641B32" stroke="#C5A16A" stroke-width="1.5"/>
+    <path d="M53 206 L60 213 L73 199" stroke="#FAF5F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="100" y="186" width="118" height="9" rx="4.5" fill="#FAF5F0" opacity="0.9"/>
+    <rect x="100" y="203" width="166" height="6" rx="3" fill="#E8C9D0" opacity="0.55"/>
+    <rect x="100" y="218" width="86" height="14" rx="7" fill="#C5A16A"/>
+  </g>
+
+  <!-- Artisanal Gold Fountain Pen Nib Resting Below -->
+  <g transform="translate(155, 535) rotate(-24)">
+    <rect x="0" y="12" width="165" height="16" rx="8" fill="#1E0711" stroke="#C5A16A" stroke-width="1.3"/>
+    <rect x="135" y="12" width="24" height="16" rx="2" fill="url(#goldLeaf)"/>
+    <path d="M165 13 L204 20 L165 27 Z" fill="url(#goldLeaf)" stroke="#FAF5F0" stroke-width="0.8"/>
+    <line x1="184" y1="20" x2="204" y2="20" stroke="#3B1425" stroke-width="1.2"/>
+    <circle cx="182" cy="20" r="2" fill="#3B1425"/>
+  </g>
+
+  <!-- Flowing Calligraphic Flourish Connecting Pen to Arch -->
+  <path d="M352 465 C405 495, 442 545, 390 582 C345 612, 260 578, 222 612 C198 634, 215 655, 255 652" stroke="url(#goldLeaf)" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <circle cx="255" cy="652" r="3.5" fill="#E8C9D0"/>
+  <circle cx="390" cy="582" r="2.5" fill="#C5A16A"/>
+</svg>

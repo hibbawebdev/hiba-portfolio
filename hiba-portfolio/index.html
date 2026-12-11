@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hiba — Creative Web Developer Portfolio</title>
+  <meta name="description"
+    content="Hiba's personal portfolio — Creative Mind. Code That Speaks. Crafting expressive, interactive and responsive digital experiences.">
+
+  <!-- Google Fonts: Syne (Display), Cormorant Garamond (Editorial Serif), Plus Jakarta Sans (Body), Caveat (Sketch Annotations) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- SweetAlert2 -->
+  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.min.css" rel="stylesheet">
+
+  <!-- Custom Portfolio Stylesheet -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="140">
+
+  <!-- Custom Creative Cursor (Desktop) -->
+  <div class="custom-cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="custom-cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ================= HEADER & ARTISTIC SCROLL SIGNATURE ================= -->
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar navbar-expand-lg portfolio-navbar" id="mainNav" aria-label="Main navigation">
+      <div class="container-fluid px-3 px-md-5">
+        <!-- Brand Monogram -->
+        <a class="navbar-brand brand-signature" href="#hero">
+          <span class="brand-monogram" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
+              <circle cx="20" cy="20" r="17.5" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3" />
+              <path d="M13 11V29M27 11V29M13 20C17 17.5 23 22.5 27 20" stroke="#C5A16A" stroke-width="2"
+                stroke-linecap="round" />
+              <circle cx="31" cy="11" r="2" fill="#E8C9D0" />
+            </svg>
+          </span>
+          <span class="brand-text">HIBA<span class="brand-dot">.</span></span>
+        </a>
+
+        <!-- Mobile Menu Toggler -->
+        <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="offcanvas"
+          data-bs-target="#mobileNavDrawer" aria-controls="mobileNavDrawer" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <!-- Desktop Centered Navigation -->
+        <div class="collapse navbar-collapse justify-content-center d-none d-lg-flex">
+          <ul class="navbar-nav nav-editorial gap-1 gap-xl-3">
+            <li class="nav-item">
+              <a class="nav-link active" href="#hero">
+                <span class="nav-index">01</span> Home
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">
+                <span class="nav-index">02</span> About
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#skills">
+                <span class="nav-index">03</span> Skills
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#projects">
+                <span class="nav-index">04</span> Work
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#services">
+                <span class="nav-index">05</span> Services
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">
+                <span class="nav-index">06</span> Contact
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Top Right Pill CTA (Inspired by Reference Dribbble Layout) -->
+        <div class="d-none d-lg-flex align-items-center gap-2">
+          <a href="#projects" class="btn-pill-cta">
+            <span class="pill-arrow"><i class="bi bi-arrow-up-right"></i></span>
+            <span class="pill-label">VIEW MY WORK</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- UNIQUE ARTISTIC ANIMATED SCROLLING LINE (Hand-drawn curved & looped SVG signature) -->
+    <div class="scroll-signature-wrapper" id="scrollSignatureWrapper" aria-hidden="false">
+      <svg id="scrollSignatureSvg" class="scroll-signature-svg" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="signatureGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#E8C9D0" />
+            <stop offset="45%" stop-color="#C5A16A" />
+            <stop offset="100%" stop-color="#FAF5F0" />
+          </linearGradient>
+          <filter id="nibGlow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="2.5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <!-- Faint hand-drawn guide trace -->
+        <path id="signatureGuidePath" class="signature-guide-path" fill="none" />
+        <!-- Animated scroll-drawn signature stroke -->
+        <path id="signatureActivePath" class="signature-active-path" fill="none" stroke="url(#signatureGrad)" />
+        <!-- Decorative sketch sparkles & dots injected dynamically -->
+        <g id="signatureDecorGroup"></g>
+        <!-- Section milestone markers along the curve -->
+        <g id="signatureMilestonesGroup"></g>
+        <!-- Travelling calligraphy pen-nib indicator -->
+        <g id="signatureNib" filter="url(#nibGlow)">
+          <circle cx="0" cy="0" r="4.5" fill="#FAF5F0" stroke="#C5A16A" stroke-width="2" />
+          <circle cx="0" cy="0" r="8" fill="none" stroke="#E8C9D0" stroke-width="1" opacity="0.55" />
+        </g>
+      </svg>
+      <div class="scroll-percent-tag" id="scrollPercentTag">00%</div>
+    </div>
+  </header>
+
+  <!-- Mobile Offcanvas Drawer -->
+  <div class="offcanvas offcanvas-end mobile-drawer" tabindex="-1" id="mobileNavDrawer"
+    aria-labelledby="mobileNavDrawerLabel">
+    <div class="offcanvas-header border-bottom border-light border-opacity-10">
+      <h5 class="offcanvas-title brand-text" id="mobileNavDrawerLabel">HIBA<span class="brand-dot">.</span></h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column justify-content-between py-4">
+      <ul class="navbar-nav gap-2 mobile-nav-list">
+        <li class="nav-item"><a class="nav-link" href="#hero" data-bs-dismiss="offcanvas"><span>01</span> Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about" data-bs-dismiss="offcanvas"><span>02</span> About Me</a>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="#skills" data-bs-dismiss="offcanvas"><span>03</span> My
+            Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects" data-bs-dismiss="offcanvas"><span>04</span> My
+            Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services" data-bs-dismiss="offcanvas"><span>05</span> My
+            Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact" data-bs-dismiss="offcanvas"><span>06</span> Contact</a>
+        </li>
+      </ul>
+      <div class="pt-4 border-top border-light border-opacity-10">
+        <p class="small text-soft-pink mb-3">Let's craft something memorable.</p>
+        <div class="d-flex gap-3">
+          <a href="#contact" class="social-icon-btn" data-bs-dismiss="offcanvas" aria-label="Email"><i
+              class="bi bi-envelope"></i></a>
+          <a href="https://github.com" target="_blank" rel="noopener" class="social-icon-btn" aria-label="GitHub"><i
+              class="bi bi-github"></i></a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-icon-btn" aria-label="LinkedIn"><i
+              class="bi bi-linkedin"></i></a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="social-icon-btn"
+            aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HERO SECTION (DARK WINE & DEEP MAROON) ================= -->
+  <section id="hero" class="hero-section position-relative overflow-hidden">
+    <!-- Subtle Sketchbook Grid & Glow Backdrop -->
+    <div class="hero-ambient-glow" aria-hidden="true"></div>
+    <div class="hero-sketch-grid" aria-hidden="true"></div>
+
+    <!-- Floating Sketch-Inspired SVG Decorations -->
+    <svg class="hero-doodle doodle-star-1 float-slow" viewBox="0 0 60 60" aria-hidden="true">
+      <path d="M30 4 C31 20 40 29 56 30 C40 31 31 40 30 56 C29 40 20 31 4 30 C20 29 29 20 30 4 Z" fill="none"
+        stroke="#C5A16A" stroke-width="1.3" />
+      <circle cx="30" cy="30" r="2.2" fill="#E8C9D0" />
+    </svg>
+    <svg class="hero-doodle doodle-loop-1 float-reverse" viewBox="0 0 140 90" aria-hidden="true">
+      <path d="M8 70 C35 12, 78 12, 65 48 C54 78, 28 52, 56 26 C84 2, 118 22, 132 10" fill="none" stroke="#E8C9D0"
+        stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 4" />
+      <circle cx="132" cy="10" r="3" fill="#C5A16A" />
+    </svg>
+
+    <!-- Left Vertical Social Rail (Inspired by Reference Dribbble Layout) -->
+    <aside class="hero-social-rail d-none d-xl-flex" aria-label="Social Media Links">
+      <a href="https://github.com" target="_blank" rel="noopener" class="rail-link" title="GitHub" aria-label="GitHub">
+        <i class="bi bi-github"></i>
+      </a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener" class="rail-link" title="LinkedIn"
+        aria-label="LinkedIn">
+        <i class="bi bi-linkedin"></i>
+      </a>
+      <a href="https://dribbble.com" target="_blank" rel="noopener" class="rail-link" title="Dribbble"
+        aria-label="Dribbble">
+        <i class="bi bi-dribbble"></i>
+      </a>
+      <a href="https://instagram.com" target="_blank" rel="noopener" class="rail-link" title="Instagram"
+        aria-label="Instagram">
+        <i class="bi bi-instagram"></i>
+      </a>
+      <span class="rail-line"></span>
+    </aside>
+
+    <div class="container hero-container position-relative">
+      <div class="row align-items-center gy-5">
+        <!-- Left Column: Artistic Visual Composition + Sketch Annotations -->
+        <div class="col-lg-5 order-2 order-lg-1">
+          <div class="hero-visual-stage reveal-up">
+            <!-- Hand-drawn outer arch frame -->
+            <div class="hero-sketch-arch" aria-hidden="true"></div>
+
+            <!-- Main Studio Visual Card -->
+            <div class="hero-artwork-frame">
+              <img src="assets/hero-visual.svg"
+                alt="Creative web developer studio illustration with sketchbook wireframes and laptop"
+                class="hero-artwork-img">
+              <div class="hero-artwork-overlay"></div>
+            </div>
+
+            <!-- Rotating Circular Signature Stamp Badge (Inspired by Reference #1) -->
+            <div class="hero-stamp-badge" aria-hidden="true">
+              <svg viewBox="0 0 120 120" class="stamp-svg">
+                <defs>
+                  <path id="stampCirclePath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+                </defs>
+                <text fill="#FAF5F0" font-size="10.2" font-weight="600" letter-spacing="2.8">
+                  <textPath href="#stampCirclePath">HIBA • CREATIVE DEVELOPER • CODE &amp; ART • </textPath>
+                </text>
+              </svg>
+              <span class="stamp-center-icon"><i class="bi bi-code-slash"></i></span>
+            </div>
+
+            <!-- Sketch Annotation Callout (Inspired by Reference #2 Observational Sketches) -->
+            <div class="sketch-callout callout-top-right">
+              <span class="sketch-hand-note">clean semantics &amp; motion</span>
+              <svg class="sketch-arrow-svg" viewBox="0 0 70 42" fill="none">
+                <path d="M62 6 C40 4, 22 14, 10 34" stroke="#C5A16A" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M8 25 L10 35 L20 31" stroke="#C5A16A" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <!-- Floating Interactive Code Snippet Pill -->
+            <div class="hero-code-pill">
+              <span class="code-dot"></span>
+              <code>const vision = craft(idea, code);</code>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Editorial Typography, Name, Tagline & CTAs -->
+        <div class="col-lg-7 order-1 order-lg-2 ps-lg-5">
+          <div class="hero-editorial-content">
+            <div class="hero-identity-row reveal-up">
+              <span class="hero-name-badge">
+                <span class="status-pulse"></span>
+                Hi, I'm <strong>Hiba</strong>
+              </span>
+              <span class="hero-role-tag">Creative Web Developer &amp; UI Craftsman</span>
+            </div>
+
+            <h1 class="hero-main-heading reveal-up" data-delay="120">
+              <span class="heading-line">Creative Mind.</span>
+              <span class="heading-line heading-accent">
+                Code That <em class="serif-flourish">Speaks.</em>
+                <svg class="heading-underline-svg" viewBox="0 0 260 22" fill="none" aria-hidden="true">
+                  <path d="M4 15 C75 4, 165 20, 255 8" stroke="#C5A16A" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M18 19 C90 12, 160 21, 224 14" stroke="#E8C9D0" stroke-width="1.2" stroke-linecap="round"
+                    opacity="0.7" />
+                </svg>
+              </span>
+            </h1>
+
+            <p class="hero-supporting-text reveal-up" data-delay="220">
+              I'm a passionate Web Developer who loves transforming creative ideas into beautiful, interactive and
+              meaningful digital experiences.
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="hero-actions d-flex flex-wrap align-items-center gap-3 reveal-up" data-delay="300">
+              <a href="#projects" class="btn-maroon-gold">
+                <span>Explore My Work</span>
+                <i class="bi bi-arrow-right-short fs-4"></i>
+              </a>
+              <button type="button" id="downloadCvBtn" class="btn-cream-outline">
+                <i class="bi bi-file-earmark-arrow-down me-2"></i>
+                <span>Download CV</span>
+              </button>
+            </div>
+
+            <!-- Social Media Icons (Visible on all screens; paired with hero metrics) -->
+            <div class="hero-bottom-strip reveal-up" data-delay="380">
+              <div class="d-flex align-items-center gap-2 flex-wrap">
+                <span class="strip-label">Connect:</span>
+                <a href="https://github.com" target="_blank" rel="noopener" class="social-icon-btn"
+                  aria-label="GitHub"><i class="bi bi-github"></i></a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-icon-btn"
+                  aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                <a href="https://dribbble.com" target="_blank" rel="noopener" class="social-icon-btn"
+                  aria-label="Dribbble"><i class="bi bi-dribbble"></i></a>
+                <a href="https://instagram.com" target="_blank" rel="noopener" class="social-icon-btn"
+                  aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+              </div>
+              <div class="hero-mini-notes d-none d-sm-flex align-items-center gap-4">
+                <div>
+                  <span class="mini-stat-num">15+</span>
+                  <span class="mini-stat-label">Web Interfaces</span>
+                </div>
+                <div class="mini-divider"></div>
+                <div>
+                  <span class="mini-stat-num">100%</span>
+                  <span class="mini-stat-label">Hand-Crafted UI</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hand-drawn Scroll Down Cue -->
+      <a href="#about" class="scroll-down-cue" aria-label="Scroll to About Me">
+        <span class="cue-text">scroll sketchbook</span>
+        <svg viewBox="0 0 28 46" width="24" height="40" fill="none">
+          <path d="M14 2 C13 15, 16 26, 14 42" stroke="#C5A16A" stroke-width="1.6" stroke-linecap="round"
+            stroke-dasharray="3 3" />
+          <path d="M8 35 L14 43 L20 35" stroke="#C5A16A" stroke-width="1.6" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Hand-Drawn Organic Section Separator Wave -->
+    <div class="section-wave-divider wave-to-cream" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path d="M0,45 C240,95 480,5 720,48 C960,92 1200,15 1440,55 L1440,100 L0,100 Z" fill="#FAF5F0" />
+        <path d="M0,45 C240,95 480,5 720,48 C960,92 1200,15 1440,55" fill="none" stroke="#C5A16A" stroke-width="1.6"
+          stroke-dasharray="7 5" opacity="0.65" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ME SECTION (WARM CREAM EDITORIAL) ================= -->
+  <section id="about" class="about-section position-relative">
+    <div class="container py-5">
+      <!-- Top Editorial Header Row (Inspired by Reference #1 & #2) -->
+      <div class="row align-items-end mb-5 pb-lg-3">
+        <div class="col-lg-7 reveal-up">
+          <div class="section-eyebrow eyebrow-maroon">
+            <span class="eyebrow-num">02</span>
+            <span>OBSERVATIONAL STUDY &amp; STORY</span>
+          </div>
+          <h2 class="editorial-display-title text-dark-wine mb-0">
+            ABOUT <em class="serif-italic text-maroon">Me</em>
+          </h2>
+        </div>
+        <div class="col-lg-5 reveal-up" data-delay="120">
+          <div class="about-sketch-note-box">
+            <span class="sketch-hand-note text-maroon">focus points:</span>
+            <p class="mb-0 small text-wine-muted">
+              &bull; expressive typography &nbsp;&bull; tactile layouts &nbsp;&bull; clean semantics &nbsp;&bull;
+              thoughtful motion
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Staggered Editorial Split Layout (Inspired by Reference #1 Roman Sterling & #2 Sketches) -->
+      <div class="row g-5 align-items-start">
+        <!-- Left Sticky/Editorial Sketch Artwork Column -->
+        <div class="col-lg-5 reveal-up">
+          <div class="about-sketchbook-card">
+            <div class="sketchbook-tape" aria-hidden="true"></div>
+            <div class="sketch-img-frame">
+              <img src="assets/hiba2.jpg.jpeg" alt="Hand-drawn creative web design sketchbook study " class="img-fluid">
+            </div>
+            <!-- Handwritten Sketch Margin Annotations -->
+            <div class="sketchbook-caption-row">
+              <div>
+                <span class="circled-index">01</span>
+                <strong class="text-dark-wine ms-2">Creative Web Studio</strong>
+              </div>
+              <span class="sketch-hand-note text-maroon">drawn with curiosity</span>
+            </div>
+            <!-- Bottom circular miniature medallions inspired by Reference #3 -->
+            <div class="about-medallion-strip" aria-hidden="true">
+              <span class="medallion-dot" title="HTML5 &amp; Structure"><span>&lt;/&gt;</span></span>
+              <span class="medallion-dot" title="Visual Rhythm"><span>UI</span></span>
+              <span class="medallion-dot" title="Motion &amp; SVG"><span>JS</span></span>
+              <span class="medallion-dot" title="Responsive Craft"><span>UX</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Staggered Numbered Editorial Chapters -->
+        <div class="col-lg-7">
+          <div class="row g-4">
+            <!-- 01 Personal Introduction -->
+            <div class="col-md-6 reveal-up" data-delay="80">
+              <article class="about-editorial-block">
+                <div class="block-header">
+                  <span class="block-num">01</span>
+                  <span class="block-tag">PERSONAL INTRO</span>
+                </div>
+                <h3 class="block-title">Who I Am</h3>
+                <p class="block-text">
+                  I'm <strong>Hiba</strong>, a creative web developer who treats every browser canvas like an editorial
+                  sketchbook. I bridge artistic visual storytelling with clean, dependable front-end code so interfaces
+                  feel human, memorable, and effortless to navigate.
+                </p>
+              </article>
+            </div>
+
+            <!-- 02 My Interests -->
+            <div class="col-md-6 reveal-up" data-delay="160">
+              <article class="about-editorial-block block-offset-down">
+                <div class="block-header">
+                  <span class="block-num">02</span>
+                  <span class="block-tag">MY INTERESTS</span>
+                </div>
+                <h3 class="block-title">What Inspires Me</h3>
+                <p class="block-text">
+                  Editorial magazine grids, hand-drawn ink illustrations, interactive SVG micro-animations, typography
+                  pairings, and purposeful UI systems. Beyond code, I love observing how layout, rhythm, and subtle
+                  motion shape emotion on screen.
+                </p>
+              </article>
+            </div>
+
+            <!-- 03 My Development Journey -->
+            <div class="col-md-6 reveal-up" data-delay="220">
+              <article class="about-editorial-block">
+                <div class="block-header">
+                  <span class="block-num">03</span>
+                  <span class="block-tag">DEV JOURNEY</span>
+                </div>
+                <h3 class="block-title">Built Through Craft</h3>
+                <p class="block-text">
+                  Starting from semantic HTML experiments and CSS grid studies, I progressed into building full
+                  multi-role campus web platforms, responsive layouts, and interactive JavaScript applications—always
+                  iterating until every pixel and interaction clicks.
+                </p>
+              </article>
+            </div>
+
+            <!-- 04 My Creative Approach -->
+            <div class="col-md-6 reveal-up" data-delay="280">
+              <article class="about-editorial-block block-offset-down">
+                <div class="block-header">
+                  <span class="block-num">04</span>
+                  <span class="block-tag">CREATIVE APPROACH</span>
+                </div>
+                <h3 class="block-title">Sketch First, Code Bold</h3>
+                <p class="block-text">
+                  Every project begins on paper with rough curves, visual hierarchy notes, and user flows. Then I
+                  translate those ideas into modular HTML5, expressive CSS3, Bootstrap 5 grids, and interactive
+                  JavaScript with accessibility in mind.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Built Through Experience Timeline Band (Inspired by Reference #1 Ghosted Years) -->
+          <div class="journey-timeline-band mt-5 reveal-up" data-delay="320">
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+              <span class="timeline-kicker">BUILT THROUGH EXPERIENCE</span>
+              <a href="#contact" class="btn-mini-maroon">
+                GET TO KNOW ME <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+            <div class="row g-3">
+              <div class="col-6 col-sm-3">
+                <div class="year-milestone-card">
+                  <span class="ghost-year">2023</span>
+                  <h6>Foundations</h6>
+                  <p>HTML5, CSS3 &amp; visual layout fundamentals</p>
+                </div>
+              </div>
+              <div class="col-6 col-sm-3">
+                <div class="year-milestone-card active-milestone">
+                  <span class="ghost-year">2024</span>
+                  <h6>Responsive UI</h6>
+                  <p>Bootstrap 5 systems &amp; mobile-first design</p>
+                </div>
+              </div>
+              <div class="col-6 col-sm-3">
+                <div class="year-milestone-card">
+                  <span class="ghost-year">2025</span>
+                  <h6>Interactivity</h6>
+                  <p>JavaScript apps &amp; dynamic DOM architecture</p>
+                </div>
+              </div>
+              <div class="col-6 col-sm-3">
+                <div class="year-milestone-card">
+                  <span class="ghost-year">2026</span>
+                  <h6>Creative Dev</h6>
+                  <p>Editorial web systems, SVG motion &amp; UX craft</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hand-drawn SVG Transition into Deep Maroon Skills -->
+    <div class="section-wave-divider wave-to-maroon" aria-hidden="true">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <path d="M0,30 C320,90 640,0 960,52 C1180,86 1340,24 1440,38 L1440,90 L0,90 Z" fill="#641B32" />
+        <path d="M0,30 C320,90 640,0 960,52 C1180,86 1340,24 1440,38" fill="none" stroke="#C5A16A" stroke-width="1.6"
+          stroke-dasharray="6 5" opacity="0.7" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- ================= MY SKILLS SECTION (DEEP MAROON CANVAS) ================= -->
+  <section id="skills" class="skills-section position-relative">
+    <div class="container py-5">
+      <div class="row align-items-end mb-5">
+        <div class="col-lg-7 reveal-up">
+          <div class="section-eyebrow eyebrow-gold">
+            <span class="eyebrow-num">03</span>
+            <span>TECHNICAL PALETTE &amp; CRAFT</span>
+          </div>
+          <h2 class="editorial-display-title text-cream mb-0">
+            MY <em class="serif-italic text-soft-pink">Skills</em>
+          </h2>
+        </div>
+        <div class="col-lg-5 reveal-up" data-delay="100">
+          <p class="text-cream-soft mb-0">
+            A curated toolkit blending structural precision with expressive visual craft. Hover any discipline to
+            inspect its creative role and proficiency arc.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Skill Cards Grid -->
+      <div class="row g-4" id="skillsGrid">
+        <!-- Skill 1: HTML5 -->
+        <div class="col-md-6 col-lg-4 reveal-up" data-delay="60">
+          <div class="skill-card" data-percent="95" tabindex="0">
+            <div class="skill-card-corner" aria-hidden="true"></div>
+            <div class="d-flex justify-content-between align-items-start mb-4">
+              <div class="skill-icon-wrap">
+                <i class="bi bi-filetype-html"></i>
+              </div>
+              <div class="skill-ring-wrap">
+                <svg class="skill-ring-svg" viewBox="0 0 64 64">
+                  <circle class="ring-bg" cx="32" cy="32" r="26" />
+                  <circle class="ring-progress" cx="32" cy="32" r="26" data-target="95" />
+                </svg>
+                <span class="ring-value">95%</span>
+              </div>
+            </div>
+            <h3 class="skill-title">HTML5</h3>
+            <p class="skill-desc">Semantic markup, accessible document structure, SEO-friendly landmarks, and clean
+              scalable architecture.</p>
+            <div class="skill-tags">
+              <span>Semantic DOM</span>
+              <span>Accessibility</span>
+              <span>SVG Ready</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 2: CSS3 -->
+        <div class="col-md-6 col-lg-4 reveal-up" data-delay="120">
+          <div class="skill-card" data-percent="92" tabindex="0">
+            <div class="skill-card-corner" aria-hidden="true"></div>
+            <div class="d-flex justify-content-between align-items-start mb-4">
+              <div class="skill-icon-wrap">
+                <i class="bi bi-filetype-css"></i>
+              </div>
+              <div class="skill-ring-wrap">
+                <svg class="skill-ring-svg" viewBox="0 0 64 64">
+                  <circle class="ring-bg" cx="32" cy="32" r="26" />
+                  <circle class="ring-progress" cx="32" cy="32" r="26" data-target="92" />
+                </svg>
+                <span class="ring-value">92%</span>
+              </div>
+            </div>
+            <h3 class="skill-title">CSS3</h3>
+            <p class="skill-desc">Custom properties, editorial CSS Grid &amp; Flexbox compositions, keyframe motion, and
+              refined typography styling.</p>
+            <div class="skill-tags">
+              <span>CSS Grid</span>
+              <span>Animations</span>
+              <span>Custom Themes</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 3: JavaScript -->
+        <div class="col-md-6 col-lg-4 reveal-up" data-delay="180">
+          <div class="skill-card" data-percent="88" tabindex="0">
+            <div class="skill-card-corner" aria-hidden="true"></div>
+            <div class="d-flex justify-content-between align-items-start mb-4">
+              <div class="skill-icon-wrap">
+                <i class="bi bi-filetype-js"></i>
+              </div>
+              <div class="skill-ring-wrap">
+                <svg class="skill-ring-svg" viewBox="0 0 64 64">
+                  <circle class="ring-bg" cx="32" cy="32" r="26" />
+                  <circle class="ring-progress" cx="32" cy="32" r="26" data-target="88" />
+                </svg>
+                <span class="ring-value">88%</span>
+              </div>
+            </div>
+            <h3 class="skill-title">JavaScript</h3>
+            <p class="skill-desc">Interactive DOM choreography, SVG path calculations, modular UI state, client-side
+              validation, and smooth UX flows.</p>
+            <div class="skill-tags">
+              <span>ES6+</span>
+              <span>DOM &amp; Events</span>
+              <span>SVG Motion</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 4: Bootstrap -->
+        <div class="col-md-6 col-lg-4 reveal-up" data-delay="240">
+          <div class="skill-card" data-percent="94" tabindex="0">
+            <div class="skill-card-corner" aria-hidden="true"></div>
+            <div class="d-flex justify-content-between align-items-start mb-4">
+              <div class="skill-icon-wrap">
+                <i class="bi bi-bootstrap"></i>
+              </div>
+              <div class="skill-ring-wrap">
+                <svg class="skill-ring-svg" viewBox="0 0 64 64">
+                  <circle class="ring-bg" cx="32" cy="32" r="26" />
+                  <circle class="ring-progress" cx="32" cy="32" r="26" data-target="94" />
+                </svg>
+                <span class="ring-value">94%</span>
+              </div>
+            </div>
+            <h3 class="skill-title">Bootstrap</h3>
+            <p class="skill-desc">Bespoke Bootstrap 5 grid engineering customized far beyond defaults for rapid, solid
+              multi-breakpoint layouts.</p>
+            <div class="skill-tags">
+              <span>Bootstrap 5</span>
+              <span>Grid System</span>
+              <span>Components</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 5: Responsive Web Design -->
+        <div class="col-md-6 col-lg-4 reveal-up" data-delay="300">
+          <div class="skill-card" data-percent="93" tabindex="0">
+            <div class="skill-card-corner" aria-hidden="true"></div>
+            <div class="d-flex justify-content-between align-items-start mb-4">
+              <div class="skill-icon-wrap">
+                <i class="bi bi-phone-landscape"></i>
+              </div>
+              <div class="skill-ring-wrap">
+                <svg class="skill-ring-svg" viewBox="0 0 64 64">
+                  <circle class="ring-bg" cx="32" cy="32" r="26" />
+                  <circle class="ring-progress" cx="32" cy="32" r="26" data-target="93" />
+                </svg>
+                <span class="ring-value">93%</span>
+              </div>
+            </div>
+            <h3 class="skill-title">Responsive Web Design</h3>
+            <p class="skill-desc">Fluid typography, adaptive touch-friendly navigation, and consistent elegance across
+              desktop, tablet, and mobile.</p>
+            <div class="skill-tags">
+              <span>Mobile First</span>
+              <span>Fluid Clamp</span>
+              <span>Media Queries</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 6: UI/UX Design -->
+        <div class="col-md-6 col-lg-4 reveal-up" data-delay="360">
+          <div class="skill-card" data-percent="90" tabindex="0">
+            <div class="skill-card-corner" aria-hidden="true"></div>
+            <div class="d-flex justify-content-between align-items-start mb-4">
+              <div class="skill-icon-wrap">
+                <i class="bi bi-bezier2"></i>
+              </div>
+              <div class="skill-ring-wrap">
+                <svg class="skill-ring-svg" viewBox="0 0 64 64">
+                  <circle class="ring-bg" cx="32" cy="32" r="26" />
+                  <circle class="ring-progress" cx="32" cy="32" r="26" data-target="90" />
+                </svg>
+                <span class="ring-value">90%</span>
+              </div>
+            </div>
+            <h3 class="skill-title">UI/UX Design</h3>
+            <p class="skill-desc">Sketch-driven wireframing, color harmony, clear visual hierarchy, and intuitive
+              interactive journeys users enjoy.</p>
+            <div class="skill-tags">
+              <span>Wireframing</span>
+              <span>Visual Hierarchy</span>
+              <span>Micro-UX</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wave Separator Back to Warm Cream -->
+    <div class="section-wave-divider wave-to-cream" aria-hidden="true">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <path d="M0,55 C280,10 560,85 880,40 C1120,6 1310,65 1440,35 L1440,90 L0,90 Z" fill="#FAF5F0" />
+        <path d="M0,55 C280,10 560,85 880,40 C1120,6 1310,65 1440,35" fill="none" stroke="#C5A16A" stroke-width="1.6"
+          stroke-dasharray="7 5" opacity="0.65" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- ================= MY PROJECTS SECTION (WARM CREAM GALLERY) ================= -->
+  <section id="projects" class="projects-section position-relative">
+    <div class="container py-5">
+      <div class="row align-items-end mb-4">
+        <div class="col-lg-6 reveal-up">
+          <div class="section-eyebrow eyebrow-maroon">
+            <span class="eyebrow-num">04</span>
+            <span>SELECTED DIGITAL ARCHIVE</span>
+          </div>
+          <h2 class="editorial-display-title text-dark-wine mb-0">
+            MY <em class="serif-italic text-maroon">Projects</em>
+          </h2>
+        </div>
+        <div class="col-lg-6 reveal-up" data-delay="120">
+          <!-- Interactive Project Filter Tabs -->
+          <div class="project-filter-bar d-flex flex-wrap justify-content-lg-end gap-2 mt-3 mt-lg-0" role="tablist"
+            aria-label="Filter projects">
+            <button type="button" class="filter-pill active" data-filter="all">All Works</button>
+            <button type="button" class="filter-pill" data-filter="webapp">Web Apps</button>
+            <button type="button" class="filter-pill" data-filter="editorial">Editorial UI</button>
+            <button type="button" class="filter-pill" data-filter="interactive">Interactive</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sketch Annotation Divider -->
+      <div class="projects-sketch-bar mb-5 reveal-up" data-delay="140">
+        <span class="sketch-hand-note text-maroon">hover cards to inspect &bull; click Live Demo or Source Code</span>
+        <span class="sketch-rule"></span>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="row g-4 g-xl-5" id="projectsGrid">
+        <!-- Project 1: Hunar Events (Real inspired platform!) -->
+        <div class="col-lg-6 project-item reveal-up" data-category="webapp">
+          <article class="project-card">
+            <div class="project-media">
+              <span class="project-index-badge">01</span>
+              <span class="project-category-pill">Web App</span>
+              <img src="assets/project-hunar.svg" alt="Hunar Events Campus Management Platform preview"
+                class="project-img">
+              <div class="project-media-tint"></div>
+            </div>
+            <div class="project-body">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <h3 class="project-title">Hunar Events Hub</h3>
+                <span class="project-year">2026</span>
+              </div>
+              <p class="project-desc">
+                A multi-role campus event management platform featuring student/teacher/admin dashboards, QR event
+                passes, real-time seat tracking, and printable e-certificates.
+              </p>
+              <div class="project-tech-stack">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>Bootstrap 5</span>
+                <span>JavaScript</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn-project-demo" data-project="hunar">
+                  <i class="bi bi-eye me-1"></i> Live Demo
+                </button>
+                <button type="button" class="btn-project-code" data-project="hunar">
+                  <i class="bi bi-code-slash me-1"></i> Source Code
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Project 2: Maison Roseraie Atelier -->
+        <div class="col-lg-6 project-item reveal-up" data-category="editorial" data-delay="100">
+          <article class="project-card">
+            <div class="project-media">
+              <span class="project-index-badge">02</span>
+              <span class="project-category-pill">Editorial UI</span>
+              <img src="assets/project-atelier.svg" alt="Maison Roseraie botanical fragrance editorial website preview"
+                class="project-img">
+              <div class="project-media-tint"></div>
+            </div>
+            <div class="project-body">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <h3 class="project-title">Maison Roseraie Atelier</h3>
+                <span class="project-year">2025</span>
+              </div>
+              <p class="project-desc">
+                Luxury editorial storefront and botanical scent journal built with asymmetric magazine grids,
+                interactive fragrance note filters, and smooth micro-transitions.
+              </p>
+              <div class="project-tech-stack">
+                <span>HTML5</span>
+                <span>CSS Grid</span>
+                <span>UI/UX Design</span>
+                <span>JavaScript</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn-project-demo" data-project="atelier">
+                  <i class="bi bi-eye me-1"></i> Live Demo
+                </button>
+                <button type="button" class="btn-project-code" data-project="atelier">
+                  <i class="bi bi-code-slash me-1"></i> Source Code
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Project 3: Kalam Motion Studio -->
+        <div class="col-lg-6 project-item reveal-up" data-category="interactive" data-delay="150">
+          <article class="project-card">
+            <div class="project-media">
+              <span class="project-index-badge">03</span>
+              <span class="project-category-pill">Interactive</span>
+              <img src="assets/project-motion.svg" alt="Kalam Motion interactive typography and SVG studio preview"
+                class="project-img">
+              <div class="project-media-tint"></div>
+            </div>
+            <div class="project-body">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <h3 class="project-title">Kalam Motion Lab</h3>
+                <span class="project-year">2025</span>
+              </div>
+              <p class="project-desc">
+                An interactive kinetic typography and SVG Bezier curve playground allowing designers to preview stroke
+                animations, color contrast, and responsive type scales live.
+              </p>
+              <div class="project-tech-stack">
+                <span>SVG Animation</span>
+                <span>JavaScript</span>
+                <span>CSS3</span>
+                <span>Responsive</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn-project-demo" data-project="kalam">
+                  <i class="bi bi-eye me-1"></i> Live Demo
+                </button>
+                <button type="button" class="btn-project-code" data-project="kalam">
+                  <i class="bi bi-code-slash me-1"></i> Source Code
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Project 4: Sketchbook UI Architecture Showcase (Custom Coded Architectural Preview) -->
+        <div class="col-lg-6 project-item reveal-up" data-category="editorial interactive" data-delay="200">
+          <article class="project-card">
+            <div class="project-media project-media-artboard">
+              <span class="project-index-badge">04</span>
+              <span class="project-category-pill">Design System</span>
+              <!-- Custom Interactive Visual Artboard Preview -->
+              <div class="artboard-preview project-img">
+                <div class="artboard-grid-bg"></div>
+                <div class="artboard-card-mock">
+                  <div class="mock-top-dots">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="mock-type-lockup">
+                    <span>P O R T</span>
+                    <span>F <em class="mock-circle"></em> L</span>
+                    <span>L I O</span>
+                  </div>
+                  <div class="mock-rule"></div>
+                  <div class="mock-medallions">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="project-media-tint"></div>
+            </div>
+            <div class="project-body">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <h3 class="project-title">Verve Sketch UI Kit</h3>
+                <span class="project-year">2026</span>
+              </div>
+              <p class="project-desc">
+                A modular Bootstrap 5 &amp; CSS3 component library combining hand-drawn SVG accents, accessible forms,
+                SweetAlert2 feedback patterns, and editorial typography tokens.
+              </p>
+              <div class="project-tech-stack">
+                <span>Bootstrap 5</span>
+                <span>CSS3 Tokens</span>
+                <span>SweetAlert2</span>
+                <span>UI/UX</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn-project-demo" data-project="verve">
+                  <i class="bi bi-eye me-1"></i> Live Demo
+                </button>
+                <button type="button" class="btn-project-code" data-project="verve">
+                  <i class="bi bi-code-slash me-1"></i> Source Code
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wave Transition to Dark Wine Services -->
+    <div class="section-wave-divider wave-to-wine" aria-hidden="true">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <path d="M0,40 C360,85 720,0 1080,55 C1260,82 1360,35 1440,25 L1440,90 L0,90 Z" fill="#3B1425" />
+        <path d="M0,40 C360,85 720,0 1080,55 C1260,82 1360,35 1440,25" fill="none" stroke="#C5A16A" stroke-width="1.6"
+          stroke-dasharray="6 5" opacity="0.7" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- ================= MY SERVICES SECTION (DARK WINE EDITORIAL) ================= -->
+  <section id="services" class="services-section position-relative">
+    <div class="container py-5">
+      <div class="row align-items-end mb-5">
+        <div class="col-lg-7 reveal-up">
+          <div class="section-eyebrow eyebrow-gold">
+            <span class="eyebrow-num">05</span>
+            <span>HOW WE CAN COLLABORATE</span>
+          </div>
+          <h2 class="editorial-display-title text-cream mb-0">
+            MY <em class="serif-italic text-gold">Services</em>
+          </h2>
+        </div>
+        <div class="col-lg-5 reveal-up" data-delay="100">
+          <p class="text-cream-soft mb-0">
+            From initial pencil wireframe to polished, responsive deployment—every service is tailored to give your
+            brand an unmistakable voice online.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Services Cards (Inspired by Reference #4 Fine-Line Medallions) -->
+      <div class="row g-4">
+        <!-- Service 1: Website Development -->
+        <div class="col-md-6 col-xl-3 reveal-up" data-delay="60">
+          <article class="service-card h-100">
+            <div class="service-top">
+              <span class="service-num">01</span>
+              <div class="service-sketch-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <rect x="8" y="12" width="48" height="36" rx="5" stroke="#C5A16A" stroke-width="1.6" />
+                  <path d="M8 22H56" stroke="#C5A16A" stroke-width="1.4" />
+                  <path d="M24 31L18 36L24 41M40 31L46 36L40 41M34 29L30 43" stroke="#E8C9D0" stroke-width="1.7"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M22 54H42" stroke="#C5A16A" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="service-title">Website Development</h3>
+            <p class="service-desc">
+              Complete custom websites engineered from scratch with semantic HTML5, modern CSS3, and fast, maintainable
+              structure.
+            </p>
+            <button type="button" class="service-cta-link" data-service="Website Development">
+              <span>Start a Project</span>
+              <i class="bi bi-arrow-up-right"></i>
+            </button>
+          </article>
+        </div>
+
+        <!-- Service 2: Responsive Web Design -->
+        <div class="col-md-6 col-xl-3 reveal-up" data-delay="130">
+          <article class="service-card h-100">
+            <div class="service-top">
+              <span class="service-num">02</span>
+              <div class="service-sketch-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <rect x="8" y="14" width="34" height="28" rx="4" stroke="#C5A16A" stroke-width="1.6" />
+                  <rect x="36" y="24" width="20" height="30" rx="4" fill="#3B1425" stroke="#E8C9D0"
+                    stroke-width="1.6" />
+                  <circle cx="46" cy="49" r="1.6" fill="#C5A16A" />
+                  <path d="M16 24H30M16 30H26" stroke="#E8C9D0" stroke-width="1.4" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="service-title">Responsive Web Design</h3>
+            <p class="service-desc">
+              Fluid multi-device layouts using Bootstrap 5 and bespoke breakpoints so every page shines on desktop,
+              tablet, and mobile.
+            </p>
+            <button type="button" class="service-cta-link" data-service="Responsive Web Design">
+              <span>Adapt Your Site</span>
+              <i class="bi bi-arrow-up-right"></i>
+            </button>
+          </article>
+        </div>
+
+        <!-- Service 3: Frontend Development -->
+        <div class="col-md-6 col-xl-3 reveal-up" data-delay="200">
+          <article class="service-card h-100">
+            <div class="service-top">
+              <span class="service-num">03</span>
+              <div class="service-sketch-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="32" r="21" stroke="#C5A16A" stroke-width="1.5" stroke-dasharray="4 3" />
+                  <path d="M22 36 C26 20, 38 20, 42 36" stroke="#E8C9D0" stroke-width="1.7" stroke-linecap="round" />
+                  <circle cx="22" cy="36" r="3" fill="#C5A16A" />
+                  <circle cx="42" cy="36" r="3" fill="#C5A16A" />
+                  <circle cx="32" cy="24" r="3" fill="#FAF5F0" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="service-title">Frontend Development</h3>
+            <p class="service-desc">
+              Interactive JavaScript features, animated SVGs, dynamic filtering, smooth scroll choreography, and
+              validated user flows.
+            </p>
+            <button type="button" class="service-cta-link" data-service="Frontend Development">
+              <span>Build Interactivity</span>
+              <i class="bi bi-arrow-up-right"></i>
+            </button>
+          </article>
+        </div>
+
+        <!-- Service 4: Creative UI Design -->
+        <div class="col-md-6 col-xl-3 reveal-up" data-delay="270">
+          <article class="service-card h-100">
+            <div class="service-top">
+              <span class="service-num">04</span>
+              <div class="service-sketch-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path d="M18 46 L42 14 L50 20 L26 52 L14 54 Z" stroke="#C5A16A" stroke-width="1.6"
+                    stroke-linejoin="round" />
+                  <path d="M36 22 L44 28" stroke="#E8C9D0" stroke-width="1.5" />
+                  <path d="M14 54 C24 58, 38 56, 48 48" stroke="#E8C9D0" stroke-width="1.4" stroke-dasharray="3 3"
+                    stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="service-title">Creative UI Design</h3>
+            <p class="service-desc">
+              Original art direction, editorial color systems, sketch-inspired visual accents, and delightful hover
+              micro-interactions.
+            </p>
+            <button type="button" class="service-cta-link" data-service="Creative UI Design">
+              <span>Design With Me</span>
+              <i class="bi bi-arrow-up-right"></i>
+            </button>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT SECTION (DEEP MAROON SPLIT EDITORIAL) ================= -->
+  <section id="contact" class="contact-section position-relative">
+    <div class="container py-5">
+      <div class="row g-5 align-items-center">
+        <!-- Left Column: Editorial Headline & Direct Info -->
+        <div class="col-lg-5 reveal-up">
+          <div class="section-eyebrow eyebrow-gold">
+            <span class="eyebrow-num">06</span>
+            <span>LET'S COLLABORATE</span>
+          </div>
+          <h2 class="contact-big-heading text-cream">
+            LET'S CREATE <em class="serif-italic text-gold">Something</em> Remarkable
+          </h2>
+          <p class="text-cream-soft mt-3 mb-4">
+            Have a website idea, creative collaboration, or freelance project in mind? Drop a note in the sketchbook
+            form and I'll respond promptly.
+          </p>
+
+          <!-- Hand-drawn curved arrow pointing toward form -->
+          <div class="d-none d-lg-block mb-4" aria-hidden="true">
+            <svg width="160" height="54" viewBox="0 0 160 54" fill="none">
+              <path d="M6 12 C48 46, 102 42, 148 22" stroke="#C5A16A" stroke-width="1.6" stroke-dasharray="5 4"
+                stroke-linecap="round" />
+              <path d="M138 17 L150 21 L143 32" stroke="#C5A16A" stroke-width="1.6" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <text x="14" y="16" fill="#E8C9D0" font-family="Caveat, cursive" font-size="16">write your story
+                here</text>
+            </svg>
+          </div>
+
+          <!-- Direct Contact & Social Links -->
+          <div class="contact-info-list">
+            <div class="contact-info-item">
+              <span class="info-icon"><i class="bi bi-envelope-paper"></i></span>
+              <div>
+                <small>Direct Email</small>
+                <a href="mailto:hiba.creative.dev@gmail.com">hiba.creative.dev@gmail.com</a>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <span class="info-icon"><i class="bi bi-geo-alt"></i></span>
+              <div>
+                <small>Based In</small>
+                <span>Karachi, Pakistan &bull; Available Worldwide</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center gap-2 mt-4 pt-2">
+            <span class="strip-label me-1">Follow:</span>
+            <a href="https://github.com" target="_blank" rel="noopener" class="social-icon-btn" aria-label="GitHub"><i
+                class="bi bi-github"></i></a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-icon-btn"
+              aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="https://dribbble.com" target="_blank" rel="noopener" class="social-icon-btn"
+              aria-label="Dribbble"><i class="bi bi-dribbble"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="social-icon-btn"
+              aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Validated Contact Form -->
+        <div class="col-lg-7 reveal-up" data-delay="140">
+          <div class="contact-form-card">
+            <form id="contactForm" novalidate>
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <label for="contactName" class="editorial-label">Your Name <span class="text-gold">*</span></label>
+                  <input type="text" class="form-control editorial-input" id="contactName" name="name"
+                    placeholder="e.g. Ayesha Khan" autocomplete="name">
+                  <div class="field-feedback" id="nameFeedback"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="contactEmail" class="editorial-label">Email Address <span
+                      class="text-gold">*</span></label>
+                  <input type="email" class="form-control editorial-input" id="contactEmail" name="email"
+                    placeholder="you@example.com" autocomplete="email">
+                  <div class="field-feedback" id="emailFeedback"></div>
+                </div>
+
+                <div class="col-12">
+                  <label for="contactSubject" class="editorial-label">Subject <span class="text-gold">*</span></label>
+                  <input type="text" class="form-control editorial-input" id="contactSubject" name="subject"
+                    placeholder="Website Redesign / Frontend Collaboration">
+                  <div class="field-feedback" id="subjectFeedback"></div>
+                </div>
+
+                <div class="col-12">
+                  <label for="contactMessage" class="editorial-label">Your Message <span
+                      class="text-gold">*</span></label>
+                  <textarea class="form-control editorial-input editorial-textarea" id="contactMessage" name="message"
+                    rows="4" placeholder="Tell me about your project, goals, or creative vision..."></textarea>
+                  <div class="field-feedback" id="messageFeedback"></div>
+                </div>
+
+                <div class="col-12 d-flex flex-wrap justify-content-between align-items-center gap-3 pt-2">
+                  <span class="small text-cream-soft opacity-75">
+                    <i class="bi bi-shield-check text-gold me-1"></i> Instant validation &amp; confirmation
+                  </span>
+                  <button type="submit" class="btn-maroon-gold px-4 py-3" id="sendMessageBtn">
+                    <span>Send Message</span>
+                    <i class="bi bi-send ms-2"></i>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (INSPIRED BY REFERENCE #1 FRAMED CTA) ================= -->
+  <footer class="portfolio-footer">
+    <div class="container">
+      <div class="footer-framed-box">
+        <div class="text-center footer-cta-banner pb-5 mb-5 border-bottom border-gold-subtle">
+          <span class="sketch-hand-note text-gold d-block mb-2">ready when you are</span>
+          <h2 class="footer-cta-title">LET'S BRING<br><em class="serif-italic text-soft-pink">Ideas</em> TO LIFE</h2>
+          <a href="#contact" class="btn-cream-pill mt-3">
+            <span>START A CONVERSATION</span>
+            <i class="bi bi-arrow-up-right ms-2"></i>
+          </a>
+        </div>
+
+        <div class="row gy-4 align-items-start">
+          <div class="col-md-4">
+            <a class="brand-signature mb-3 d-inline-flex" href="#hero">
+              <span class="brand-text">HIBA<span class="brand-dot">.</span></span>
+            </a>
+            <p class="small text-cream-soft mb-0" style="max-width: 290px;">
+              Creative Mind. Code That Speaks. Hand-crafted websites designed with deep maroon sophistication and
+              expressive front-end engineering.
+            </p>
+          </div>
+          <div class="col-6 col-md-4">
+            <h6 class="footer-col-title">Navigation</h6>
+            <ul class="footer-links">
+              <li><a href="#hero">Home</a></li>
+              <li><a href="#about">About Me</a></li>
+              <li><a href="#skills">My Skills</a></li>
+              <li><a href="#projects">My Projects</a></li>
+              <li><a href="#services">My Services</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-4">
+            <h6 class="footer-col-title">Craft &amp; Socials</h6>
+            <ul class="footer-links">
+              <li><a href="https://github.com" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="https://dribbble.com" target="_blank" rel="noopener">Dribbble</a></li>
+              <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom-bar mt-5 pt-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <p class="mb-0 small text-cream-soft opacity-75">
+            &copy; <span id="currentYear">2026</span> Hiba. Designed &amp; coded with intention.
+          </p>
+          <a href="#hero" class="back-to-top-link">
+            <span>Back to top</span>
+            <i class="bi bi-arrow-up-circle ms-1"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- SweetAlert2 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
+  <!-- Custom Portfolio JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>
